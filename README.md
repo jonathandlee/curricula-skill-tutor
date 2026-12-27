@@ -20,22 +20,11 @@ If you're interested in AI generated explanation of architecture or how to host 
 ## Key Features
 
 - **Prerequisite Skill Map (DAG)**: AI-planned or starter skill graphs with topological tiers, hard/soft prerequisites, in-place curriculum regeneration, and per-skill or full-curriculum progress reset.
-- **4-Stage Socratic Tutor + Independent Critic**: Grader → Tutor Draft → Deterministic Pre-Check (1 question, zero sycophancy, zero unintroduced downstream jargon, valid KaTeX) → Independent Cross-Model Critic → Conditional Targeted Revision (max 1 retry).
-- **Isolated 4-Question Placement & Mastery Oral Check**: Zero leakage from Study chat history, adaptive placement or criterion-coverage mastery checks, and declarative final verdicts with skill deltas.
-- **Honest 3-Dimension Mastery Engine**: Separate `conceptual`, `applied`, and `recall` scores so flashcard drilling never inflates understanding and failed turns never promote mastery.
-- **FSRS v6 Flashcards & Highlight-to-Card**: Basic & multi-cloze cards, sibling burying, leech flagging, tutor-proposed gap cards, highlight-to-card AI drafting, and manual card composer/editor.
+- **4-Stage Socratic Tutor + Independent Critic**: Grader → Tutor Draft → Deterministic Pre-Check → Independent Cross-Model Critic → Conditional Targeted Revision. For inaccurate or irrelevant questions, this ensures we rewrite poor questions.
+- **Isolated 4-Question Placement & Mastery Oral Check**: Adaptive placement or criterion-coverage mastery checks, and declarative final verdicts with skill deltas. 
+- **FSRS v6 Flashcards & Highlight-to-Card**: Basic & multi-cloze cards, tutor-proposed gap cards, highlight-to-card AI drafting, and manual card composer/editor. Simply select text on screen and click generate, or edit the generated card with your own manual defintions!
 - **SSRF-Hardened Readings & Practice**: Ingest pasted Markdown, URLs, arXiv papers (with LaTeXML math), or DOIs; generate reading quizzes, rubric-graded practice items, and Google Colab `.ipynb` exports.
 - **BYOK Across 3 Providers**: Anthropic, Google Gemini API, and OpenRouter with role-based routing (`tutor`, `critic`, `generator`) and HKDF-SHA256 + AES-256-GCM encrypted key storage at rest.
-
----
-
-## Monorepo Architecture
-
-- **`packages/core`** (`@curricula/core`): Pure browser-safe domain types, Zod schemas, DAG validator/layout, 3-dimension mastery engine, FSRS v6 scheduler, deterministic Socratic checks, KaTeX/cloze validators, Colab `.ipynb` exporter, and starter curriculum.
-- **`packages/ai-byok`** (`@curricula/ai-byok`): Dec 2026 BYOK model catalog, role-based cross-model router, 4-stage Socratic pipeline, 4-question Oral Check engine, and structured prompt modules.
-- **`apps/server`** (`@curricula/server`): Hono HTTP API (port `8787`) backed by Node 22 built-in `node:sqlite` (WAL mode + foreign keys), Discord OAuth2 private login lock, AES-256-GCM BYOK key vault, SSRF-safe reading extractor, and static SPA serving.
-- **`apps/web`** (`@curricula/web`): Vite + React 19 + Tailwind CSS + self-hosted KaTeX installable mobile-first PWA with 4 screens: **Map**, **Tutor**, **Cards**, and **Practice**.
-- **`deploy/`**: Optional bare-metal Linux `systemd` service unit, host Caddyfile snippet, and repeatable deploy script.
 
 ---
 
