@@ -1,0 +1,25 @@
+{
+  "name": "curricula-learning-app",
+  "private": true,
+  "version": "0.2.0",
+  "packageManager": "pnpm@12.21.0",
+  "engines": {
+    "node": ">=22.13.0",
+    "pnpm": ">=9.0.0"
+  },
+  "scripts": {
+    "build": "pnpm -r build",
+    "typecheck": "pnpm --filter @curricula/core build && pnpm --filter @curricula/ai-byok build && pnpm -r typecheck",
+    "lint": "biome check .",
+    "lint:fix": "biome check --write .",
+    "test": "pnpm --filter @curricula/core build && pnpm --filter @curricula/ai-byok build && pnpm -r test",
+    "dev": "pnpm --filter @curricula/core build && pnpm --filter @curricula/ai-byok build && pnpm --parallel --filter @curricula/server --filter @curricula/web dev",
+    "dev:server": "pnpm --filter @curricula/server dev",
+    "dev:web": "pnpm --filter @curricula/web dev"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.0",
+    "turbo": "^2.5.0",
+    "typescript": "^5.8.0"
+  }
+}

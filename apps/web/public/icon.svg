@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <title>Curricula</title>
+  <rect width="128" height="128" rx="28" fill="#1c544e" />
+  <rect x="10" y="10" width="108" height="108" rx="20" stroke="#f6f2ea" stroke-opacity="0.24" stroke-width="2" />
+  <path
+    d="M34 40C44 36 55 38 64 44C73 38 84 36 94 40V88C84 84 73 86 64 92C55 86 44 84 34 88V40Z"
+    stroke="#fdfbf7"
+    stroke-width="4.5"
+    stroke-linejoin="round"
+  />
+  <path d="M64 44V92" stroke="#fdfbf7" stroke-width="3.5" stroke-linecap="round" />
+  <circle cx="49" cy="61" r="4" fill="#d98236" />
+  <circle cx="79" cy="56" r="4" fill="#fdfbf7" />
+  <circle cx="79" cy="71" r="4" fill="#d98236" />
+</svg>

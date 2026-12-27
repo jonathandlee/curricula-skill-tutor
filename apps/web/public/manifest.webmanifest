@@ -1,0 +1,18 @@
+{
+  "name": "Curricula",
+  "short_name": "Curricula",
+  "description": "Personal AI skill tutor with prerequisite maps, Socratic sessions, spaced cards, and domain-tailored practice.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f6f2ea",
+  "theme_color": "#1c544e",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

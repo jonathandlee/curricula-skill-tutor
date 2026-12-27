@@ -1,0 +1,36 @@
+[Unit]
+Description=Curricula AI Skill Tutor PWA & SQLite API Server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# Adjust User/Group and paths to match your VPS layout
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/opt/curricula-skill-tutor
+Environment=NODE_ENV=production
+Environment=HOST=127.0.0.1
+Environment=PORT=8787
+Environment=DATA_DIR=/var/lib/curricula-skill-tutor
+Environment=STATIC_WEB_DIR=/opt/curricula-skill-tutor/apps/web/dist
+Environment=PATH=/usr/local/bin:/usr/bin:/bin
+EnvironmentFile=/opt/curricula-skill-tutor/apps/server/.env
+ExecStart=/usr/bin/env node --disable-warning=ExperimentalWarning /opt/curricula-skill-tutor/apps/server/dist/index.js
+Restart=on-failure
+RestartSec=3
+
+# Resource & filesystem hardening
+MemoryHigh=192M
+MemoryMax=256M
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/var/lib/curricula-skill-tutor
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=curricula-skill-tutor
+
+[Install]
+WantedBy=multi-user.target

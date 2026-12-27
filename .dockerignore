@@ -1,0 +1,16 @@
+.git
+.gitignore
+.env
+apps/server/.env
+node_modules
+**/node_modules
+**/dist
+data
+apps/server/data
+*.db
+*.db-shm
+*.db-wal
+*.zip
+.DS_Store
+coverage
+.turbo

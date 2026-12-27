@@ -1,0 +1,45 @@
+{
+	email {$ACME_EMAIL:admin@example.com}
+}
+
+{$APP_DOMAIN:curricula.example.com} {
+	encode zstd gzip
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https://cdn.discordapp.com data:; font-src 'self' data:; connect-src 'self'; frame-ancestors 'none'"
+		-Server
+	}
+
+	reverse_proxy server:8787 {
+		flush_interval -1
+		header_up X-Forwarded-Proto {scheme}
+		header_up X-Forwarded-Host {host}
+		header_up X-Real-IP {remote_host}
+	}
+
+	# Never log sensitive BYOK headers, auth tokens, OAuth query params, or session cookies
+	log {
+		output stdout
+		format filter {
+			wrap json
+			fields {
+				request>headers>X-Provider-Key delete
+				request>headers>X-Anthropic-Key delete
+				request>headers>X-Gemini-Key delete
+				request>headers>X-OpenRouter-Key delete
+				request>headers>Authorization delete
+				request>headers>Cookie delete
+				resp_headers>Set-Cookie delete
+				request>uri query {
+					replace code REDACTED
+					replace token REDACTED
+					replace state REDACTED
+				}
+			}
+		}
+	}
+}
